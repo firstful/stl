@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { STLLoader } from 'three/addons/STLLoader.js';
-import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const canvas = document.getElementById('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
