@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STL Viewer — stl.ffilt.us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <canvas id="canvas"></canvas>
+    <div id="hud"><span class="badge" id="badge">no model</span></div>
+  </div>
+  <div id="side">
+    <div class="card">
+      <h2>Source</h2>
+      <div id="urlbox">(no v param)</div>
+      <label>Paste a URL to an STL</label>
+      <input type="text" id="urlinput" placeholder="https://example.com/model.stl">
+      <div class="row" style="margin-top:8px">
+        <button id="btn-loadurl" class="secondary">Load URL</button>
+        <button id="btn-fit">Fit</button>
+      </div>
+      <div id="status">Waiting for ?v= param.</div>
+    </div>
+    <div class="card">
+      <h2>Viewer mode</h2>
+      <select id="mode">
+        <option value="shaded">Shaded (default)</option>
+        <option value="flat">Flat shaded</option>
+        <option value="wireframe">Wireframe</option>
+        <option value="shadedges">Shaded + edges</option>
+        <option value="points">Points</option>
+        <option value="xray">X-ray (transparent)</option>
+      </select>
+      <label>Background</label>
+      <select id="bg">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="checker">Checker</option>
+      </select>
+      <div class="row" style="margin-top:8px">
+        <label style="margin:0"><input type="checkbox" id="show-grid" checked> Grid</label>
+        <label style="margin:0"><input type="checkbox" id="show-axes" checked> Axes</label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Info</h2>
+      <div id="info">—</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
