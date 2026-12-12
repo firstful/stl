@@ -127,8 +127,14 @@ function applyGeometry(geom) {
 function loadFromProxy(v) {
   status.textContent = 'Loading STL…';
   badge.textContent = 'loading…';
-  const url = '/proxy?v=' + encodeURIComponent(v);
+  // Cache-bust: unique query param + no-store fetch options so a re-pushed
+  // STL at the same URL is never served stale from browser/proxy cache.
+  // STLLoader uses fetch internally; pass cache-busting URL. The proxy
+  // itself also sends no-store (app.py) and forwards Cache-Control upstream.
+  const bust = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const url = '/proxy?v=' + encodeURIComponent(v) + '&_cb=' + bust;
   const loader = new STLLoader();
+  loader.setRequestHeader('Cache-Control', 'no-cache, no-store');
   loader.load(url, (geom) => {
     applyGeometry(geom);
   }, undefined, (err) => {

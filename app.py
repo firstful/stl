@@ -55,7 +55,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         ctype = mimetypes.guess_type(str(fpath))[0] or "application/octet-stream"
         data = fpath.read_bytes()
-        self._send(200, ctype, data, extra=(("Cache-Control", "no-cache"),))
+        self._send(200, ctype, data, extra=(
+            ("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0"),
+            ("Pragma", "no-cache"),
+            ("Expires", "0"),
+        ))
 
     def do_GET(self):
         parsed = urllib.parse.urlsplit(self.path)
@@ -80,7 +84,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(400, "text/plain", b"only http(s) urls\n")
                 return
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "stl-viewer/1.0"})
+                req = urllib.request.Request(url, headers={
+                    "User-Agent": "stl-viewer/1.0",
+                    "Cache-Control": "no-cache, no-store, must-revalidate",
+                    "Pragma": "no-cache",
+                })
                 with urllib.request.urlopen(req, timeout=30) as r:
                     data = r.read()
                     ctype = r.headers.get("Content-Type", "application/octet-stream")
@@ -91,7 +99,9 @@ class Handler(BaseHTTPRequestHandler):
                 ctype = "application/octet-stream"
             self._send(200, ctype, data, extra=(
                 ("Access-Control-Allow-Origin", "*"),
-                ("Cache-Control", "no-store"),
+                ("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0"),
+                ("Pragma", "no-cache"),
+                ("Expires", "0"),
             ))
             return
 
